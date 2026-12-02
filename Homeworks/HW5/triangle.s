@@ -3,9 +3,29 @@ main:
 
 #### Do not remove this separator. Place all of your code below this line and above the next separator. ####
 
+
+# int sideA = 5;
+# int sideB = 5;
+# int sideC = 4;
+# int type;
+#
+# void main() {
+#     if (sideA == sideB && sideB == sideC) {
+#         type = 0;
+#     } else if (sideA == sideB || sideB == sideC || sideA == sideC) {
+#         type = 1;
+#     } else {
+#         type = 2;
+#     }
+# }
+
 	lw $t0, sideA
 	lw $t1, sideB
 	lw $t2, sideC
+
+	# do I need type?
+	# whats missing -> check if all steps work
+
 
 	bne $t0, $t1, check_isosceles
 	bne $t1, $t2, check_isosceles

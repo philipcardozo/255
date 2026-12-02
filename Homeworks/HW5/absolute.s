@@ -2,16 +2,33 @@
 main:
 
 #### Do not remove this separator. Place all of your code below this line and above the next separator. ####
+
+###void main() {
+	###if (n < 0) {
+		###abs_val = -n;
+	###} else {
+		###abs_val = n;
+###}
+###}
+
 	lw $t0, n
-	bltz $t0, negative
-	move $t1, $t0
+	# lw $t1, abs_val this is not useful because I assing a new value to $t1
+
+	# t0 = n
+	# t1 = abs_val
+
+	bltz $t0, negative	# if $t0 < 0 jumps to negative branch
+	move $t1, $t0		# copies $t0 into $t1
 	j absolute_done
 
 negative:
-	sub $t1, $zero, $t0
+	sub $t1, $zero, $t0 # abs_val = -n
+	# unnecessary j absolute_done 
+
 
 absolute_done:
 	sw $t1, abs_val
+
 
 #### Do not remove this separator. Place all of your code above this line and below the previous separator. ####
 
